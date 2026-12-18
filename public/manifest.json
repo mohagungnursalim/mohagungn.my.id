@@ -2,7 +2,7 @@
     "id": "/",
     "name": "Moh Agung Nursalim",
     "short_name": "MohAgungN",
-    "start_url": "/",
+    "start_url": "/dashboard/finances",
     "scope": "/",
     "display": "standalone",
     "background_color": "#fde047",
