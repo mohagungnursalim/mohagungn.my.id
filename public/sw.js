@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'mohagungnursalim-';
-const CACHE_NAME = `${CACHE_PREFIX}124`;
+const CACHE_NAME = `${CACHE_PREFIX}125`;
 
 self.addEventListener('install', (event) => {
     event.waitUntil(self.skipWaiting());
@@ -23,7 +23,13 @@ self.addEventListener('fetch', (event) => {
     if (
         event.request.method !== 'GET' ||
         requestUrl.origin !== self.location.origin ||
-        event.request.headers.has('range')
+        event.request.headers.has('range') ||
+        !(
+            requestUrl.pathname === '/' ||
+            requestUrl.pathname === '/manifest.json' ||
+            requestUrl.pathname.startsWith('/img/') ||
+            requestUrl.pathname.startsWith('/build/')
+        )
     ) {
         return;
     }
