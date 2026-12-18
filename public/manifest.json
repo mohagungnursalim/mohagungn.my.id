@@ -5,8 +5,8 @@
     "start_url": "/dashboard/finances",
     "scope": "/",
     "display": "standalone",
-    "background_color": "#fde047",
-    "theme_color": "#fde047",
+    "background_color": "#ffffff",
+    "theme_color": "#0f172a",
     "description": "Tulisan, opini, dan catatan dari Moh Agung Nursalim.",
     "icons": [
         {
