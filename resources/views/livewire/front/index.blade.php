@@ -21,38 +21,6 @@
                         Berbagi pengalaman, opini, dan catatan harian saya seputar pengembangan perangkat lunak,
                         teknologi, kebijakan publik dan hal menarik lainnya.
                     </p>
-
-                    <button
-                        type="button"
-                        data-pwa-install
-                        class="mt-5 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-                    >
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0 4-4m-4 4-4-4m-3 6v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"></path>
-                        </svg>
-                        Pasang aplikasi
-                    </button>
-
-                    <dialog
-                        id="pwa-install-help"
-                        aria-labelledby="pwa-install-title"
-                        class="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-6 text-zinc-900 shadow-xl backdrop:bg-black/50 dark:bg-zinc-900 dark:text-zinc-100"
-                    >
-                        <h2 id="pwa-install-title" class="text-lg font-bold">Pasang MohAgungN</h2>
-                        <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-                            Ikuti langkah sesuai perangkat dan browser Anda:
-                        </p>
-                        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-zinc-600 dark:text-zinc-300">
-                            <li>iPhone atau iPad: buka situs ini di Safari, ketuk Bagikan, lalu pilih Tambahkan ke Layar Utama.</li>
-                            <li>Android: buka menu browser, lalu pilih Instal aplikasi atau Tambahkan ke Layar utama.</li>
-                            <li>Komputer: pilih ikon Instal di bilah alamat atau opsi Instal di menu browser.</li>
-                        </ul>
-                        <form method="dialog" class="mt-5 text-right">
-                            <button class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white dark:bg-zinc-100 dark:text-zinc-900">
-                                Mengerti
-                            </button>
-                        </form>
-                    </dialog>
                 </header>
 
 
