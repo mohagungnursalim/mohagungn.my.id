@@ -15,7 +15,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <!-- PWA Progress -->
-        <link rel="manifest" href="/manifest.json">
+        <link rel="manifest" href="/manifest.json?v=2">
         <meta name="theme-color" content="#ffffff">
         <script>
             if ('serviceWorker' in navigator) {
