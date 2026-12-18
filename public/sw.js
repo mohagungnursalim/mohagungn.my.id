@@ -1,13 +1,8 @@
-const CACHE_NAME = 'mohagungnursalim-123';
-const urlsToCache = ['/'];
+const CACHE_PREFIX = 'mohagungnursalim-';
+const CACHE_NAME = `${CACHE_PREFIX}124`;
 
 self.addEventListener('install', (event) => {
-    self.skipWaiting();
-    event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(urlsToCache);
-        })
-    );
+    event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', (event) => {
@@ -15,17 +10,52 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames
-                    .filter((name) => name !== CACHE_NAME)
+                    .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
                     .map((name) => caches.delete(name))
             );
-        })
+        }).then(() => self.clients.claim())
     );
-    return self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-    if (event.request.method !== 'GET') return;
+    const requestUrl = new URL(event.request.url);
+
+    if (
+        event.request.method !== 'GET' ||
+        requestUrl.origin !== self.location.origin ||
+        event.request.headers.has('range')
+    ) {
+        return;
+    }
+
     event.respondWith(
-        fetch(event.request).catch(() => caches.match(event.request))
+        (async () => {
+            try {
+                const response = await fetch(event.request);
+
+                if (response.ok && response.type === 'basic') {
+                    const cache = await caches.open(CACHE_NAME);
+                    event.waitUntil(cache.put(event.request, response.clone()));
+                }
+
+                return response;
+            } catch (error) {
+                const cachedResponse = await caches.match(event.request);
+
+                if (cachedResponse) {
+                    return cachedResponse;
+                }
+
+                if (event.request.mode === 'navigate') {
+                    const cachedHome = await caches.match('/');
+
+                    if (cachedHome) {
+                        return cachedHome;
+                    }
+                }
+
+                throw error;
+            }
+        })()
     );
 });
